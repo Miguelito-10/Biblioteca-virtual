@@ -1,0 +1,159 @@
+/* Estilos propios de la Biblioteca Virtual.
+   La mayor parte del diseño lo hace Bootstrap; aquí solo ajustes pequeños. */
+
+/* ------------------------------------------------------------
+   Colores en variables: el modo oscuro solo cambia estos valores.
+   js/tema.js pone o quita la clase "oscuro" en <html>.
+   ------------------------------------------------------------ */
+:root {
+  --portada-fondo: #0d6efd;
+  --sombra: rgba(0, 0, 0, 0.15);
+  --campo-fondo: #ffffff;
+  --campo-borde: #ced4da;
+
+  --ok-fondo: #d1e7dd;
+  --ok-texto: #0f5132;
+  --aviso-fondo: #fff3cd;
+  --aviso-texto: #664d03;
+  --vencido-fondo: #f8d7da;
+  --vencido-texto: #842029;
+}
+
+html.oscuro {
+  --portada-fondo: #1e3a6e;
+  --sombra: rgba(0, 0, 0, 0.6);
+  --campo-fondo: #2b3035;
+  --campo-borde: #495057;
+
+  --ok-fondo: #0f3d2a;
+  --ok-texto: #75d6a5;
+  --aviso-fondo: #4d3b00;
+  --aviso-texto: #ffda6a;
+  --vencido-fondo: #4a1219;
+  --vencido-texto: #f1aeb5;
+}
+
+/* Cambio de tema suave */
+body,
+.card,
+.list-group-item,
+.selector-orden {
+  transition: background-color 0.3s, color 0.3s, border-color 0.3s;
+}
+
+/* Que al hacer clic en el menú la página baje suave y no quede tapada por la barra */
+html {
+  scroll-behavior: smooth;
+}
+
+section,
+aside {
+  scroll-margin-top: 80px;
+}
+
+/* Tarjetas de los libros */
+.tarjeta-libro {
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.tarjeta-libro:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 6px 14px var(--sombra);
+}
+
+/* Cuadro de color donde va el icono del libro */
+.portada {
+  height: 120px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3rem;
+  color: #ffffff;
+  background-color: var(--portada-fondo);
+}
+
+/* Categorías del menú lateral */
+#listaCategorias .list-group-item {
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------
+   Botón de modo oscuro (en la barra de navegación)
+   ------------------------------------------------------------ */
+.boton-tema {
+  margin-left: 0.5rem;
+  width: 40px;
+  height: 38px;
+  font-size: 1.1rem;
+  line-height: 1;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+.boton-tema:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* ------------------------------------------------------------
+   Título del catálogo + selector para ordenar
+   ------------------------------------------------------------ */
+.encabezado-catalogo {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 1rem;
+}
+
+.etiqueta-orden {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.9rem;
+}
+
+.selector-orden {
+  padding: 0.3rem 0.6rem;
+  font-size: 0.9rem;
+  color: inherit;
+  background-color: var(--campo-fondo);
+  border: 1px solid var(--campo-borde);
+  border-radius: 0.375rem;
+  cursor: pointer;
+}
+
+/* ------------------------------------------------------------
+   Estado de los préstamos (tabla "Mis préstamos")
+   ------------------------------------------------------------ */
+.estado {
+  display: inline-block;
+  padding: 0.2em 0.65em;
+  font-size: 0.8rem;
+  font-weight: 600;
+  border-radius: 999px;
+  white-space: nowrap;
+}
+
+.estado-ok {
+  background-color: var(--ok-fondo);
+  color: var(--ok-texto);
+}
+
+.estado-aviso {
+  background-color: var(--aviso-fondo);
+  color: var(--aviso-texto);
+}
+
+.estado-vencido {
+  background-color: var(--vencido-fondo);
+  color: var(--vencido-texto);
+}
+
+/* El título de un libro vencido se pinta en rojo */
+.fila-vencida td:first-child {
+  color: var(--vencido-texto);
+  font-weight: 600;
+}

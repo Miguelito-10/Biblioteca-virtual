@@ -17,10 +17,6 @@ function aplicarTema(tema) {
 
   raiz.classList.toggle("oscuro", esOscuro);
 
-  // Mientras la página siga usando Bootstrap, esto oscurece también sus componentes.
-  // Cuando quitemos Bootstrap, esta línea se puede borrar.
-  raiz.setAttribute("data-bs-theme", esOscuro ? "dark" : "light");
-
   boton.textContent = esOscuro ? "☀️" : "🌙";
   boton.title = esOscuro ? "Cambiar a modo claro" : "Cambiar a modo oscuro";
   boton.setAttribute("aria-label", boton.title);
@@ -37,6 +33,12 @@ function iniciarTema() {
   }
 
   aplicarTema(tema);
+
+  // Activamos la animación de colores DESPUÉS de poner el tema inicial,
+  // así al abrir la página no se ve un "parpadeo" de claro a oscuro
+  setTimeout(function () {
+    document.documentElement.classList.add("tema-listo");
+  }, 50);
 
   document.getElementById("btnTema").addEventListener("click", function () {
     tema = tema === "oscuro" ? "claro" : "oscuro";

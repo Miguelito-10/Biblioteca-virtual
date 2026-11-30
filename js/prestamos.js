@@ -5,7 +5,8 @@
 // Usa cosas de otros archivos:
 //   datos.js -> obtenerPrestamos(), guardarPrestamos(), estaPrestado(),
 //               buscarLibroPorId(), mostrarMensaje(), MAX_PRESTAMOS,
-//               DIAS_PRESTAMO
+//               DIAS_PRESTAMO, escaparHTML()
+//   historial.js -> registrarDevolucion()
 //   main.js  -> actualizarTodo()
 // ============================================================
 
@@ -102,6 +103,14 @@ function prestarLibro(idLibro) {
 function devolverLibro(idLibro) {
   const prestamos = obtenerPrestamos();
 
+  // Antes de borrarlo, lo anotamos en el historial (historial.js)
+  const prestamo = prestamos.find(function (p) {
+    return p.idLibro === idLibro;
+  });
+  if (prestamo) {
+    registrarDevolucion(prestamo);
+  }
+
   // Nos quedamos con todos los préstamos MENOS el del libro devuelto
   const nuevaLista = prestamos.filter(function (prestamo) {
     return prestamo.idLibro !== idLibro;
@@ -131,13 +140,13 @@ function mostrarPrestamos() {
 
   // Si no hay préstamos, mostramos el texto y escondemos la tabla
   if (prestamos.length === 0) {
-    sinPrestamos.classList.remove("d-none");
-    tabla.classList.add("d-none");
+    sinPrestamos.classList.remove("oculto");
+    tabla.classList.add("oculto");
     return;
   }
 
-  sinPrestamos.classList.add("d-none");
-  tabla.classList.remove("d-none");
+  sinPrestamos.classList.add("oculto");
+  tabla.classList.remove("oculto");
 
   // Una fila por cada préstamo
   prestamos.forEach(function (prestamo) {
@@ -154,12 +163,12 @@ function mostrarPrestamos() {
 
     cuerpo.innerHTML +=
       '<tr class="' + (dias < 0 ? "fila-vencida" : "") + '">' +
-        "<td>" + libro.titulo + "</td>" +
-        "<td>" + libro.autor + "</td>" +
+        "<td>" + escaparHTML(libro.titulo) + "</td>" +
+        "<td>" + escaparHTML(libro.autor) + "</td>" +
         "<td>" + formatearFecha(fechaPrestamo) + "</td>" +
         "<td>" + formatearFecha(fechaLimite) + "</td>" +
         "<td>" + etiquetaEstado(dias) + "</td>" +
-        '<td><button class="btn btn-outline-danger btn-sm btn-devolver" data-id="' + libro.id + '">Devolver</button></td>' +
+        '<td><button type="button" class="boton boton-chico boton-peligro btn-devolver" data-id="' + libro.id + '">Devolver</button></td>' +
       "</tr>";
   });
 

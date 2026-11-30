@@ -5,6 +5,7 @@
 // Usa cosas de otros archivos:
 //   datos.js    -> libros
 //   catalogo.js -> mostrarLibros(), mostrarCategorias()
+//   paginacion.js -> paginar(), reiniciarPagina()
 // ============================================================
 
 // Estas variables guardan lo que la persona ha elegido
@@ -61,15 +62,16 @@ function ordenarLibros(lista) {
   return copia;
 }
 
-// Filtra, ordena y muestra el resultado en pantalla
+// Filtra, ordena, corta la página actual y la muestra en pantalla
 function aplicarFiltros() {
   const resultado = ordenarLibros(filtrarLibros());
-  mostrarLibros(resultado);
+  mostrarLibros(paginar(resultado)); // paginacion.js
 }
 
 // Se llama cuando se hace clic en una categoría del menú
 function cambiarCategoria(nombre) {
   categoriaActiva = nombre;
+  reiniciarPagina();
   mostrarCategorias(); // para que se pinte la categoría activa
   aplicarFiltros();
 }
@@ -83,12 +85,14 @@ function iniciarBuscador() {
   // Al cambiar el orden, se vuelve a dibujar el catálogo
   selectorOrden.addEventListener("change", function () {
     ordenActivo = selectorOrden.value;
+    reiniciarPagina();
     aplicarFiltros();
   });
 
   // Al escribir, se busca al instante
   campo.addEventListener("input", function () {
     textoBusqueda = campo.value;
+    reiniciarPagina();
     aplicarFiltros();
   });
 
@@ -96,6 +100,7 @@ function iniciarBuscador() {
   formulario.addEventListener("submit", function (evento) {
     evento.preventDefault();
     textoBusqueda = campo.value;
+    reiniciarPagina();
     aplicarFiltros();
 
     // Nos lleva al catálogo para ver los resultados

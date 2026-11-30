@@ -4,121 +4,230 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Biblioteca Virtual</title>
-  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
-  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Sin frameworks: todo el diseño está en styles.css -->
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
   <!-- Barra de navegación -->
-  <nav class="navbar navbar-expand-lg navbar-dark bg-dark sticky-top">
-    <div class="container">
-      <a class="navbar-brand fw-bold" href="#inicio"><i class="bi bi-book me-2"></i>Biblioteca Virtual</a>
-      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarNav">
-        <ul class="navbar-nav me-auto">
-          <li class="nav-item"><a class="nav-link active" href="#inicio">Inicio</a></li>
-          <li class="nav-item"><a class="nav-link" href="#catalogo">Catálogo</a></li>
-          <li class="nav-item"><a class="nav-link" href="#categorias">Categorías</a></li>
-          <li class="nav-item">
-            <a class="nav-link" href="#prestamos">
-              Préstamos <span class="badge bg-warning text-dark" id="contadorPrestamos">0</span>
-            </a>
-          </li>
-        </ul>
-        <form class="d-flex" role="search" id="formBuscar">
-          <input class="form-control me-2" type="search" id="inputBuscar" placeholder="Buscar libro..." aria-label="Buscar">
-          <button class="btn btn-outline-light" type="submit">Buscar</button>
-        </form>
-        <button type="button" id="btnTema" class="boton-tema" title="Cambiar a modo oscuro" aria-label="Cambiar a modo oscuro">🌙</button>
-      </div>
-    </div>
-  </nav>
+  <header class="barra">
+    <div class="contenedor barra-contenido">
+      <a class="marca" href="#inicio">
+        <svg class="icono-libro" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 6.5C8 4 4.5 4 2 5.5v13C4.5 17 8 17 12 19.5z"/>
+          <path d="M12 6.5C16 4 19.5 4 22 5.5v13c-2.5-1.5-6-1.5-10 1z"/>
+        </svg>Biblioteca Virtual
+      </a>
 
-  <!-- Encabezado / Banner -->
-  <header class="bg-primary text-white text-center py-5 mb-4" id="inicio">
-    <div class="container">
-      <h1 class="fw-light">Bienvenido a la Biblioteca Virtual</h1>
-      <p class="lead">Explora, reserva y lee libros en línea.</p>
+      <!-- Botón ☰ que solo se ve en pantallas pequeñas (js/main.js) -->
+      <button type="button" class="boton-menu" id="btnMenu" aria-expanded="false" aria-controls="menuPrincipal" aria-label="Abrir menú">☰</button>
+
+      <div class="menu" id="menuPrincipal">
+        <nav aria-label="Principal">
+          <ul class="menu-enlaces">
+            <li><a href="#catalogo">Catálogo</a></li>
+            <li><a href="#prestamos">Préstamos <span class="contador contador-prestamos" id="contadorPrestamos">0</span></a></li>
+            <li><a href="#favoritos">Favoritos <span class="contador contador-favoritos" id="contadorFavoritos">0</span></a></li>
+            <li><a href="#historial">Historial</a></li>
+            <li><a href="#estadisticas">Estadísticas</a></li>
+            <li><a href="#agregar">Agregar libro</a></li>
+          </ul>
+        </nav>
+
+        <form class="buscador" role="search" id="formBuscar">
+          <input type="search" id="inputBuscar" class="campo" placeholder="Buscar libro o autor..." aria-label="Buscar libro o autor">
+          <button class="boton" type="submit">Buscar</button>
+        </form>
+
+        <button type="button" id="btnTema" class="boton boton-tema" title="Cambiar a modo oscuro" aria-label="Cambiar a modo oscuro">🌙</button>
+      </div>
     </div>
   </header>
 
-  <!-- Contenido principal -->
-  <main class="container my-4">
-    <div class="row">
+  <!-- Banner -->
+  <div class="banner" id="inicio">
+    <div class="contenedor">
+      <h1>Bienvenido a la Biblioteca Virtual</h1>
+      <p>Explora, reserva y lee libros en línea.</p>
+    </div>
+  </div>
 
-      <!-- Filtros laterales (las categorías las crea js/catalogo.js) -->
-      <aside class="col-md-3 mb-4" id="categorias">
-        <div class="card">
-          <div class="card-header bg-secondary text-white">Categorías</div>
-          <div class="list-group list-group-flush" id="listaCategorias"></div>
-        </div>
-      </aside>
+  <!-- Aviso flotante (js/datos.js -> mostrarMensaje) -->
+  <div id="mensaje" class="oculto" role="status" aria-live="polite"></div>
 
-      <!-- Zona derecha -->
-      <div class="col-md-9">
+  <!-- Contenido principal: menú lateral + secciones -->
+  <main class="contenedor diseno">
 
-        <!-- Aquí aparecen los avisos (js/datos.js) -->
-        <div id="mensaje" class="d-none" role="alert"></div>
-
-        <!-- Catálogo (los libros los crea js/catalogo.js) -->
-        <section id="catalogo" class="mb-5">
-          <div class="encabezado-catalogo">
-            <h2 class="h4 m-0">Catálogo</h2>
-            <label class="etiqueta-orden">
-              Ordenar por:
-              <select id="ordenLibros" class="selector-orden">
-                <option value="ninguno">Sin orden</option>
-                <option value="titulo-az">Título (A → Z)</option>
-                <option value="titulo-za">Título (Z → A)</option>
-                <option value="autor-az">Autor (A → Z)</option>
-                <option value="anio-nuevo">Año (más nuevo)</option>
-                <option value="anio-antiguo">Año (más antiguo)</option>
-              </select>
-            </label>
-          </div>
-          <div class="row g-3" id="listaLibros"></div>
-        </section>
-
-        <!-- Préstamos (la tabla la crea js/prestamos.js) -->
-        <section id="prestamos" class="mb-5">
-          <h2 class="h4 mb-3">Mis préstamos</h2>
-          <p class="text-muted" id="sinPrestamos">Todavía no has prestado ningún libro.</p>
-          <div class="table-responsive">
-            <table class="table table-striped align-middle d-none" id="tablaPrestamos">
-              <thead class="table-dark">
-                <tr>
-                  <th>Título</th>
-                  <th>Autor</th>
-                  <th>Prestado</th>
-                  <th>Devolver antes de</th>
-                  <th>Estado</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody id="cuerpoPrestamos"></tbody>
-            </table>
-          </div>
-        </section>
-
+    <!-- Categorías (las crea js/catalogo.js) -->
+    <aside class="lateral" id="categorias">
+      <div class="tarjeta">
+        <h2 class="cabecera-verde">Categorías</h2>
+        <div class="lista-categorias" id="listaCategorias"></div>
       </div>
+    </aside>
+
+    <div class="contenido">
+
+      <!-- Catálogo (js/catalogo.js, js/buscador.js, js/paginacion.js) -->
+      <section id="catalogo" class="seccion">
+        <div class="encabezado-seccion">
+          <h2>Catálogo</h2>
+          <label class="etiqueta-orden">
+            Ordenar por:
+            <select id="ordenLibros" class="campo campo-chico">
+              <option value="ninguno">Sin orden</option>
+              <option value="titulo-az">Título (A → Z)</option>
+              <option value="titulo-za">Título (Z → A)</option>
+              <option value="autor-az">Autor (A → Z)</option>
+              <option value="anio-nuevo">Año (más nuevo)</option>
+              <option value="anio-antiguo">Año (más antiguo)</option>
+            </select>
+          </label>
+        </div>
+        <div class="rejilla-libros" id="listaLibros"></div>
+        <nav class="paginacion" id="paginacion" aria-label="Páginas del catálogo"></nav>
+      </section>
+
+      <!-- Préstamos actuales (js/prestamos.js) -->
+      <section id="prestamos" class="seccion">
+        <h2>Mis préstamos</h2>
+        <p class="texto-suave" id="sinPrestamos">Todavía no has prestado ningún libro.</p>
+        <div class="tabla-scroll">
+          <table class="tabla oculto" id="tablaPrestamos">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Prestado</th>
+                <th>Devolver antes de</th>
+                <th>Estado</th>
+                <th><span class="solo-lector">Acciones</span></th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoPrestamos"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Favoritos (js/favoritos.js) -->
+      <section id="favoritos" class="seccion">
+        <h2>Mis favoritos</h2>
+        <p class="texto-suave" id="sinFavoritos">Aún no tienes favoritos. Toca el ♡ de un libro para guardarlo aquí.</p>
+        <ul class="lista-favoritos" id="listaFavoritos"></ul>
+      </section>
+
+      <!-- Historial de devoluciones (js/historial.js) -->
+      <section id="historial" class="seccion">
+        <div class="encabezado-seccion">
+          <h2>Historial</h2>
+          <button type="button" class="boton boton-chico boton-peligro oculto" id="btnBorrarHistorial">Borrar historial</button>
+        </div>
+        <p class="texto-suave" id="sinHistorial">Aquí aparecerán los libros que devuelvas.</p>
+        <div class="tabla-scroll">
+          <table class="tabla oculto" id="tablaHistorial">
+            <thead>
+              <tr>
+                <th>Título</th>
+                <th>Autor</th>
+                <th>Prestado</th>
+                <th>Devuelto</th>
+                <th>Resultado</th>
+              </tr>
+            </thead>
+            <tbody id="cuerpoHistorial"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- Estadísticas (js/estadisticas.js) -->
+      <section id="estadisticas" class="seccion">
+        <h2>Estadísticas</h2>
+        <div class="rejilla-numeros" id="numerosEstadisticas"></div>
+        <div class="rejilla-graficos">
+          <div class="tarjeta grafico">
+            <h3>Libros por categoría</h3>
+            <div id="graficoCategorias"></div>
+          </div>
+          <div class="tarjeta grafico">
+            <h3>Libros más prestados</h3>
+            <div id="graficoPrestados"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Formulario para agregar libros (js/formulario.js) -->
+      <section id="agregar" class="seccion">
+        <h2>Agregar libro</h2>
+        <form id="formLibro" class="formulario tarjeta" novalidate>
+
+          <div class="grupo">
+            <label for="campoTitulo">Título *</label>
+            <input type="text" id="campoTitulo" class="campo" maxlength="100" autocomplete="off">
+            <small class="error" id="error-titulo"></small>
+          </div>
+
+          <div class="grupo">
+            <label for="campoAutor">Autor *</label>
+            <input type="text" id="campoAutor" class="campo" maxlength="80" autocomplete="off">
+            <small class="error" id="error-autor"></small>
+          </div>
+
+          <div class="grupo">
+            <label for="campoCategoria">Categoría *</label>
+            <input type="text" id="campoCategoria" class="campo" list="opcionesCategorias" maxlength="40" placeholder="Elige o escribe una nueva" autocomplete="off">
+            <datalist id="opcionesCategorias"></datalist>
+            <small class="error" id="error-categoria"></small>
+          </div>
+
+          <div class="grupo grupo-doble">
+            <div>
+              <label for="campoAnio">Año *</label>
+              <input type="number" id="campoAnio" class="campo" placeholder="2024">
+              <small class="error" id="error-anio"></small>
+            </div>
+            <div>
+              <label for="campoPaginas">Páginas</label>
+              <input type="number" id="campoPaginas" class="campo" placeholder="Opcional">
+              <small class="error" id="error-paginas"></small>
+            </div>
+          </div>
+
+          <div class="grupo grupo-completo">
+            <label for="campoSinopsis">Sinopsis</label>
+            <textarea id="campoSinopsis" class="campo" rows="3" maxlength="500" placeholder="Opcional: ¿de qué trata el libro?"></textarea>
+            <small class="error" id="error-sinopsis"></small>
+          </div>
+
+          <div class="grupo-completo botones-formulario">
+            <button type="reset" class="boton">Limpiar</button>
+            <button type="submit" class="boton boton-principal">Guardar libro</button>
+          </div>
+        </form>
+      </section>
+
     </div>
   </main>
 
-  <footer class="bg-dark text-white-50 text-center py-3">
-    <small>Biblioteca Virtual - Proyecto de programación web</small>
+  <footer class="pie">
+    <small>Biblioteca Virtual - Proyecto de programación web (HTML, CSS y JavaScript, sin frameworks)</small>
   </footer>
 
-  <!-- Bootstrap JS -->
-  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Ventana de detalle del libro (el contenido lo crea js/detalle.js) -->
+  <dialog id="dialogoDetalle" class="dialogo" aria-labelledby="detalleTitulo">
+    <div id="contenidoDetalle"></div>
+  </dialog>
 
-  <!-- Nuestros archivos JS. EL ORDEN IMPORTA: main.js siempre al final -->
+  <!-- Nuestros archivos JS. EL ORDEN IMPORTA: datos.js primero, main.js siempre al final -->
   <script src="js/datos.js"></script>
   <script src="js/catalogo.js"></script>
   <script src="js/buscador.js"></script>
+  <script src="js/paginacion.js"></script>
   <script src="js/prestamos.js"></script>
+  <script src="js/historial.js"></script>
+  <script src="js/favoritos.js"></script>
+  <script src="js/estadisticas.js"></script>
+  <script src="js/detalle.js"></script>
+  <script src="js/formulario.js"></script>
   <script src="js/tema.js"></script>
   <script src="js/main.js"></script>
 </body>
